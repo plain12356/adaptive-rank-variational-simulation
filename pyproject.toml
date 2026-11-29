@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-lrqte"
+version = "0.1.0"
+description = "Adaptive-rank low-rank variational quantum simulation of Lindblad dynamics"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+hardware = ["qiskit>=1.0", "qiskit-aer>=0.14"]
+reference = ["qutip>=5.0"]
+
+[tool.setuptools.packages.find]
+include = ["adaptive_lrqte*"]
