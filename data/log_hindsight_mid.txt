@@ -1,0 +1,4 @@
+hindsight fixed n=8 R=20: meanTD=1.227e-02 circ=3.862e+09 (222s)
+hindsight fixed n=6 R=12: meanTD=1.018e-02 circ=7.869e+08 (242s)
+hindsight fixed n=4 R=6: meanTD=8.178e-03 circ=8.895e+07 (247s)
+hindsight fixed n=10 R=21: meanTD=1.565e-02 circ=6.713e+09 (1416s)

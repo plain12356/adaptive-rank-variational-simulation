@@ -1,0 +1,24 @@
+{"N_theta": 188, "R": 1, "n": 16, "peak_rss_mib": 720.46875, "residual": -8.881784197001252e-15, "wall_s": 10.321014457000274}
+	Command being timed: "python /tmp/n16_r1.py"
+	User time (seconds): 14.67
+	System time (seconds): 2.42
+	Percent of CPU this job got: 142%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 737760
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 256848
+	Voluntary context switches: 66
+	Involuntary context switches: 138
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

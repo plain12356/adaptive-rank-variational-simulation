@@ -1,0 +1,8 @@
+[1/9] fixed 1: meanTD=3.36e-01 maxTD=6.96e-01 circ=1.10e+07 Rmax=1 Rmean=1.0 (10s)
+[2/9] fixed 7: meanTD=1.91e-01 maxTD=4.74e-01 circ=3.49e+08 Rmax=7 Rmean=7.0 (19s)
+[3/9] fixed 16: meanTD=1.43e-01 maxTD=3.72e-01 circ=1.73e+09 Rmax=16 Rmean=16.0 (45s)
+[4/9] fixed 22: meanTD=1.08e-01 maxTD=3.04e-01 circ=3.23e+09 Rmax=22 Rmean=22.0 (66s)
+[5/9] fixed 32: meanTD=9.02e-02 maxTD=2.65e-01 circ=6.76e+09 Rmax=32 Rmean=32.0 (118s)
+[6/9] adaptive {'leak_rel_thresh': 0.01, 'balance_kappa': 0.3}: meanTD=7.40e-02 maxTD=2.14e-01 circ=1.32e+10 Rmax=59 Rmean=41.7 (164s)
+[7/9] adaptive {'leak_rel_thresh': 0.01, 'balance_kappa': 0.3, 'use_removal': False}: meanTD=7.52e-02 maxTD=2.14e-01 circ=1.94e+10 Rmax=59 Rmean=51.0 (230s)
+[8/9] adaptive {'leak_rel_thresh': 0.003, 'balance_kappa': 0.3}: meanTD=7.33e-02 maxTD=2.14e-01 circ=1.23e+10 Rmax=59 Rmean=40.1 (257s)

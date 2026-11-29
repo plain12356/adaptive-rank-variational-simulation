@@ -1,0 +1,4 @@
+n=8 pulse  fixed   : final TD=1.40e-03 cert=2.70e-01 hw=7.84e-01 | max TD/cert=0.47  median cert/TD=17.6 median hw/TD=50.3
+n=8 pulse  adaptive: final TD=1.27e-03 cert=2.85e-01 hw=1.08e+00 | max TD/cert=0.47  median cert/TD=22.5 median hw/TD=86.4
+n=8 quench fixed   : final TD=1.97e-02 cert=3.49e-01 hw=1.09e+00 | max TD/cert=0.40  median cert/TD=7.1 median hw/TD=21.1
+n=8 quench adaptive: final TD=1.61e-02 cert=3.65e-01 hw=1.56e+00 | max TD/cert=0.47  median cert/TD=10.0 median hw/TD=39.5
