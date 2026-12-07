@@ -1,8 +1,0 @@
-[1/8] rank-limited: Nl=6 XY, R=1             meanTD=3.65e-02 maxTD=5.74e-02 circ=9.98e+06 Rmax=1 Nth=102 (6s)
-[2/8] circuit-limited: Nl=1 X, adaptive R    meanTD=1.59e-01 maxTD=2.42e-01 circ=2.83e+07 Rmax=9 Nth=11 (8s)
-[3/8] rank-limited: Nl=6 XY, R=4             meanTD=2.53e-02 maxTD=3.98e-02 circ=9.79e+07 Rmax=4 Nth=102 (11s)
-[4/8] adaptive R, Nl=2                       meanTD=2.52e-02 maxTD=4.47e-02 circ=1.22e+08 Rmax=9 Nth=34 (12s)
-[5/8] adaptive R, Nl=4                       meanTD=1.12e-02 maxTD=2.02e-02 circ=1.17e+09 Rmax=23 Nth=68 (30s)
-[6/8] adaptive R + growth from Nl=2          meanTD=9.52e-03 maxTD=1.90e-02 circ=8.92e+08 Rmax=17 Nth=82 (50s)
-[7/8] adaptive R, Nl=6                       meanTD=9.57e-03 maxTD=1.92e-02 circ=1.79e+09 Rmax=23 Nth=102 (51s)
-[8/8] adaptive R + growth from Nl=3          meanTD=1.01e-02 maxTD=1.96e-02 circ=1.19e+09 Rmax=19 Nth=94 (80s)

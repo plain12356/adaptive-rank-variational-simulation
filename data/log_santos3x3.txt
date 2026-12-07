@@ -1,4 +1,0 @@
-[1/4] ('X',) adaptive: maxInf=5.83e-03 meanTD=9.28e-03 maxTD=1.82e-02 intB=2.46e-03 Rmax=13 circ=7.34e+08 (142s)
-[2/4] ('X',) fixed: maxInf=5.68e-03 meanTD=1.21e-02 maxTD=2.29e-02 intB=3.00e-03 Rmax=10 circ=8.46e+08 (159s)
-[3/4] ('X', 'Y') adaptive: maxInf=6.94e-03 meanTD=5.18e-03 maxTD=7.73e-03 intB=3.35e-03 Rmax=16 circ=7.86e+08 (349s)
-[4/4] ('X', 'Y') fixed: maxInf=3.30e-03 meanTD=4.23e-03 maxTD=7.70e-03 intB=1.57e-03 Rmax=10 circ=1.23e+09 (441s)
