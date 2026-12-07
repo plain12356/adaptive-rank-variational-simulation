@@ -1,46 +1,60 @@
-# Quantum jump flux guides adaptive-rank variational simulation of open systems
+# Reproducing the adaptive-rank simulation
 
-Code and data for the manuscript. The simulator writes the density matrix as a weighted mixture of states prepared by one shared circuit. It changes the mixture rank during the evolution using the quantum-jump flux into each missing basis state.
+This package accompanies *Quantum jump flux guides variational simulation of open systems with adaptive rank*, by Yu-Hao Chen and Renata Wong. Use `reproduce.py` to rebuild the paper’s figures and tables from the archived numerical records or to run the simulations yourself.
 
-## Contents
+## Rebuild the published figures and tables
 
-| Path | What it holds |
-|---|---|
-| `adaptive_lrqte/` | The simulator |
-| `experiments/` | Benchmark drivers and plotting scripts |
-| `data/` | Archived run records and logs |
-| `csv/` | Values behind each figure (`figure_data/`) and every trajectory as CSV (`trajectories/`, indexed in `run_index.csv`) |
-| `tests/` | Unit tests |
-
-## Install
+Extract the ZIP. With Python 3.11 or 3.12, run these commands from the directory containing the extracted `adaptive_rank_reproduction` folder. If you are already in the folder containing this README, skip the first line.
 
 ```bash
-python -m pip install -r requirements.txt
+cd adaptive_rank_reproduction
+python -m pip install "numpy>=2,<3" "scipy>=1.13,<2" "matplotlib>=3.8,<4"
+python reproduce.py
 ```
 
-## Rebuild the figures
+On the first run, the program downloads the numerical records from the authors’ repository and checks their SHA-256 hashes. Subsequent runs reuse the local records. The data come from [GitHub revision 18b8df0](https://github.com/plain12356/adaptive-rank-variational-simulation/tree/18b8df0ed62372abd21dee63897a92fd69f86dc4).
+
+| Output in `output/published/` | Contents |
+| --- | --- |
+| `figures/` | Figures 1–6 and Supplementary Figure 1, each in PDF and PNG format |
+| `numerical_results.json` | Supplementary Tables 1–6 under the keys `supplementary_table_1` through `supplementary_table_6`, plus the benchmark summaries |
+| `records/` | Cached numerical inputs |
+
+For an offline rebuild, install the dependencies first and supply the `data` folder from the linked revision. Replace the example path with your local path.
 
 ```bash
-python reproduce_figures.py
+python reproduce.py archive --data-dir "/path/to/repository/data"
 ```
 
-This rebuilds the manuscript figures from the archived data in `data/` without rerunning any simulation. It writes them to `figures/prr/`:
+## Run fresh simulations
 
-| Manuscript | File | Data | Rerun the benchmark (from `experiments/`) |
-|---|---|---|---|
-| Fig. 1 | `fig1_identities` | `validation.pkl` | `python exp_validation.py` |
-| Fig. 2 | `fig2_pulse` | `pulse_n6.pkl` | `python exp_pulse.py 6` |
-| Fig. 3 | `fig3_scaling` | `scaling.pkl`, `hindsight.pkl` | `exp_scaling.py`, `exp_scaling_extra.py`, `exp_quench_n10.py`, `exp_hindsight.py`, `exp_hindsight_mid.py` |
-| Fig. 4 | `fig4_quench_pareto` | `quench_pareto_n6.pkl` | `python exp_quench_pareto.py 6` |
-| Fig. 5 | `fig5_splitting` | `splitting.pkl` | `python exp_splitting.py` |
-| Fig. 6 | `fig6_certificate` | `certificate_4_6.pkl`, `certificate_8.pkl` | `python exp_certificate.py 4 6` and `python exp_certificate.py 8` |
-| Fig. 7 | `fig7_shots` | `shot_alloc_*.pkl` | `python exp_shot_alloc.py 20 --figure7a-grid` and `TEND=4 python exp_shot_alloc_one.py N SCHEME BUDGET SEED` (N = 6 or 8; SCHEME = `weighted`, `uniform` or `exact`) |
-
-The plotted values are in `csv/figure_data/`. Rerunning a benchmark overwrites or appends to files in `data/`, so do it in a separate copy.
-
-## Tests
+For a short first run, generate the random instances behind Figure 1. Open `output/fresh/figures/Figure_1.pdf` to see the result.
 
 ```bash
-python -m pip install -e '.[test,hardware,reference]'
-python -m pytest -q tests
+python reproduce.py simulate identities
 ```
+
+| Figure | Simulation command |
+| --- | --- |
+| 1 · Rank identities | `python reproduce.py simulate identities` |
+| 2 · Driven pulse | `python reproduce.py simulate pulse` |
+| 3 · System-size scaling | `python reproduce.py simulate scaling` |
+| 4 · Rank and circuit contributions to the residual | `python reproduce.py simulate splitting` |
+| 5 · Trace-distance certificate | `python reproduce.py simulate certificate` |
+| 6 · Shot allocation | `python reproduce.py simulate allocation` |
+| Supplementary Figure 1 · Quench | `python reproduce.py simulate quench` |
+
+To run the full suite, including the lattice, ablation, and finite-shot benchmarks, use the command below. The ten-qubit sweeps and finite-shot trajectories can take hours. The launcher reuses completed groups when you run it again. Once all groups finish, it writes the combined results to `output/fresh/numerical_results.json`.
+
+```bash
+python reproduce.py simulate
+```
+
+To keep a second independent run, set the `ADAPTIVE_OUTPUT` environment variable to a new directory. Use `python reproduce.py simulate --help` to list the groups.
+
+## Interpreting fresh results
+
+- **Figure 6(a).** The default command reproduces all 16 published shot-saving bars from the archived checkpoint values. The original random draws and the exact procedure used to reduce them to one ratio per checkpoint are unavailable. A fresh run samples new error curves and matches the two shot allocations at a common error. It saves the resulting plot as `Figure_6_independent_checkpoint_estimates.pdf` and `.png`.
+- **Hilbert–Schmidt example.** The code evolves the explicit four-qubit state pair specified in the supplement. The initial matrix for the older numerical example was not archived, so its quoted endpoints cannot be reconstructed from this package.
+
+The simulator and experiment code are distributed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/).
