@@ -12,8 +12,6 @@ python -m pip install "numpy>=2,<3" "scipy>=1.13,<2" "matplotlib>=3.8,<4"
 python reproduce.py
 ```
 
-On the first run, the program downloads the numerical records from the authors’ repository and checks their SHA-256 hashes. Subsequent runs reuse the local records. The data come from [GitHub revision 18b8df0](https://github.com/plain12356/adaptive-rank-variational-simulation/tree/18b8df0ed62372abd21dee63897a92fd69f86dc4).
-
 | Output in `output/published/` | Contents |
 | --- | --- |
 | `figures/` | Figures 1–6 and Supplementary Figure 1, each in PDF and PNG format |
