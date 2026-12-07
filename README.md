@@ -52,7 +52,3 @@ python reproduce.py --workers 8    # more runs in parallel
 | `finite-shots` | Four-qubit finite-shot results |
 
 Results go to `output/`. The ten-qubit sweeps and finite-shot runs take many hours; the other groups take minutes. Each run uses about 1–2 GB of memory per worker at ten qubits. Results that depend on random sampling can differ slightly between library versions.
-
-## License
-
-Creative Commons Attribution-NonCommercial 4.0 International (see `LICENSE`).
