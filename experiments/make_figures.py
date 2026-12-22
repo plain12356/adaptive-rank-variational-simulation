@@ -112,15 +112,32 @@ def fig_pulse():
         axs[1, 0].semilogy(t, np.maximum(rec["trace_dist"], 1e-6), color=col, label=lab)
         axs[1, 1].plot(t, rec["circuits"], color=col, label=lab)
         ax0b = ax0.twinx() if j == 0 else ax0b
-        ax0b.plot(t, rec["R"], color=col, lw=1.4)
+        # Ranks are integers sampled at the record times, so hold each value until the next record.
+        ax0b.step(t, rec["R"], where="post", color=col, lw=1.4)
         if j == 0:
-            ax0b.plot(t, r["oracle"][1e-3], ":", color="k", lw=1.1)
-            ax0b.set_ylabel("rank")
+            ax0b.step(t, r["oracle"][1e-3], ":", where="post", color="k", lw=1.1)
+            ax0b.set_ylabel("support size $R$, oracle rank")
             ax0b.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(nbins=5, integer=True))
             ax0b.grid(False)
             axs[0, 1].plot(t, rec["S_exact"], "--", color="k", lw=1, label="exact")
-    axs[0, 1].set_ylabel("entropy"); axs[1, 0].set_ylabel("trace distance"); axs[1, 1].set_ylabel("cumulative circuits")
+    # Both axes of panel (a) start at zero, so h = 0 and R = 1 sit at different heights.
+    ax0.set_ylim(bottom=0); ax0b.set_ylim(bottom=0)
+    axs[0, 1].set_ylabel("entropy"); axs[1, 0].set_ylabel("trace distance")
+    axs[1, 1].set_ylabel("cumulative measurement settings")
     axs[1, 1].set_yscale("log")
+    # Enlarge the late times in panel (c), where the curves separate.
+    inset = axs[1, 0].inset_axes([0.33, 0.10, 0.65, 0.49])
+    for line in axs[1, 0].get_lines():
+        inset.semilogy(line.get_xdata(), line.get_ydata(), color=line.get_color(), linestyle=line.get_linestyle(), lw=0.9)
+    inset.set_xlim(4, 8); inset.set_ylim(9e-4, 1.4e-2)
+    inset.set_xticks([4, 5, 6, 7, 8])
+    inset.tick_params(labelsize=6, length=2, pad=1.5)
+    inset.tick_params(which="minor", length=1.2)
+    inset.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    for side in ("top", "right"):
+        inset.spines[side].set_visible(True)
+    for side in inset.spines.values():
+        side.set_linewidth(0.6)
     axs[1, 0].set_xlabel(r"$Jt$"); axs[1, 1].set_xlabel(r"$Jt$")
     axs[0, 1].legend(frameon=False, fontsize=6.5)
     out("fig4_pulse")
