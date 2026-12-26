@@ -1,0 +1,54 @@
+n,kind,parameters,circuits,mean_td
+4,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.5}",50413252,0.008114660635436543
+4,adaptive,"{""leak_rel_thresh"": 0.01, ""balance_kappa"": 0.3}",60389259,0.008007007103646789
+4,adaptive,"{""leak_rel_thresh"": 0.005, ""balance_kappa"": 0.3}",62548583,0.007637480047647827
+4,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.3}",63450954,0.0075919563004805575
+4,adaptive,"{""leak_rel_thresh"": 0.002, ""balance_kappa"": 0.3}",64233414,0.007562762557872903
+4,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.2}",78633503,0.007246458845210057
+4,"fixed, Hamming",5,63136325,0.008553527334505753
+4,"fixed, Hamming",8,153984813,0.007419722031276719
+4,"fixed, Hamming",11,284998108,0.0065725128635204235
+4,"fixed, Hamming",16,590535490,0.0065788102639635655
+4,"fixed, hindsight",4,41599989,0.011514265801398617
+4,"fixed, hindsight",6,88950620,0.008178157280977842
+4,"fixed, hindsight",9,193324631,0.00698587908816837
+6,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.5}",275118948,0.010968270434347206
+6,adaptive,"{""leak_rel_thresh"": 0.01, ""balance_kappa"": 0.3}",349160803,0.010921753654947243
+6,adaptive,"{""leak_rel_thresh"": 0.005, ""balance_kappa"": 0.3}",375220087,0.01030315808130309
+6,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.3}",386758702,0.010265303813597772
+6,adaptive,"{""leak_rel_thresh"": 0.002, ""balance_kappa"": 0.3}",394927007,0.01024574948675872
+6,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.2}",512642368,0.009918302376886765
+6,"fixed, Hamming",7,279096833,0.012083116236473568
+6,"fixed, Hamming",16,1380257303,0.010140506715144399
+6,"fixed, Hamming",22,2578915469,0.009068002628866714
+6,"fixed, Hamming",32,5391739624,0.009022436998491586
+6,"fixed, hindsight",8,360360638,0.011637360147928
+6,"fixed, hindsight",12,786918006,0.010176210071162628
+6,"fixed, hindsight",17,1552965601,0.009373671544665146
+8,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.5}",1118650852,0.013187405936421155
+8,adaptive,"{""leak_rel_thresh"": 0.01, ""balance_kappa"": 0.3}",1593827423,0.01274013621357016
+8,adaptive,"{""leak_rel_thresh"": 0.005, ""balance_kappa"": 0.3}",1599725194,0.012577544208833016
+8,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.3}",1628887647,0.012545382388489207
+8,adaptive,"{""leak_rel_thresh"": 0.002, ""balance_kappa"": 0.3}",1656032481,0.012537515663539686
+8,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.2}",1894207627,0.01235737573014337
+8,"fixed, Hamming",9,818036541,0.015205154566266638
+8,"fixed, Hamming",16,2497023526,0.013634777236641358
+8,"fixed, Hamming",24,5536229850,0.012745512715167856
+8,"fixed, Hamming",37,13029688254,0.011349239904141908
+8,"fixed, hindsight",13,1664787200,0.013604244360980223
+8,"fixed, hindsight",20,3861746978,0.012266920463533212
+8,"fixed, hindsight",27,6982506345,0.011641222960864414
+10,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.5}",3263106318,0.01562979744962752
+10,adaptive,"{""leak_rel_thresh"": 0.01, ""balance_kappa"": 0.3}",3493665006,0.015565524431781694
+10,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.3}",3502030923,0.015417635873247865
+10,adaptive,"{""leak_rel_thresh"": 0.005, ""balance_kappa"": 0.3}",3516739372,0.015410505925641365
+10,adaptive,"{""leak_rel_thresh"": 0.002, ""balance_kappa"": 0.3}",3548056098,0.015379489050193384
+10,adaptive,"{""leak_rel_thresh"": 0.003, ""balance_kappa"": 0.2}",3564996481,0.015366166180337426
+10,"fixed, Hamming",11,1903624313,0.01831676766146957
+10,"fixed, Hamming",22,7365685210,0.01640827087227975
+10,"fixed, Hamming",33,16398571796,0.01548436472176729
+10,"fixed, Hamming",45,30324947469,0.014849240757030615
+10,"fixed, Hamming",60,53671365630,0.013459735861253494
+10,"fixed, hindsight",14,3040771370,0.01712394903543469
+10,"fixed, hindsight",21,6712966487,0.01565031220718191
+10,"fixed, hindsight",28,11835610036,0.014444901704625975
